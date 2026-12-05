@@ -422,6 +422,19 @@
 
                     <div class="form-group">
 
+                        <label for="tableNumber">
+                            Table number
+                        </label>
+
+                        <input
+                            type="text"
+                            id="tableNumber"
+                            placeholder="e.g. 1">
+
+                    </div>
+
+                    <div class="form-group">
+
                         <label for="chairNumber">
                             Chair number
                         </label>
@@ -429,7 +442,7 @@
                         <input
                             type="text"
                             id="chairNumber"
-                            placeholder="e.g. 3">
+                            placeholder="e.g. 2">
 
                     </div>
 
@@ -989,6 +1002,7 @@
                 return;
             }
 
+            document.getElementById("tableNumber").value = "";
             document.getElementById("chairNumber").value = "";
 
             document.getElementById("discountValue").value = 0;
@@ -1014,6 +1028,9 @@
 
         function saveBill() {
 
+            const tableNumber =
+                document.getElementById("tableNumber").value.trim();
+
             const chairNumber =
                 document.getElementById("chairNumber").value.trim();
 
@@ -1024,7 +1041,17 @@
             const items = getItems();
 
 
-            // Validate chair number
+            // Validate table and chair numbers
+
+            if (!tableNumber) {
+
+                alert("Please enter the table number.");
+
+                document.getElementById("tableNumber").focus();
+
+                return;
+
+            }
 
             if (!chairNumber) {
 
@@ -1090,6 +1117,8 @@
                 id: Date.now(),
 
                 orderNumber: generateOrderNumber(),
+
+                tableNumber: tableNumber,
 
                 chairNumber: chairNumber,
 
@@ -1168,6 +1197,7 @@
 
         function clearFormWithoutConfirmation() {
 
+            document.getElementById("tableNumber").value = "";
             document.getElementById("chairNumber").value = "";
 
             document.getElementById("discountValue").value = 0;
@@ -1260,6 +1290,11 @@
                 billCard.innerHTML = `
 
                     <h4>${escapeHTML(bill.orderNumber)}</h4>
+
+                    <p>
+                        <strong>Table:</strong>
+                        ${escapeHTML(bill.tableNumber || "—")}
+                    </p>
 
                     <p>
                         <strong>Chair:</strong>
