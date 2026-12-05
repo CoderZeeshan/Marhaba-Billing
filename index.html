@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Marhaba Royal - Billing App</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f7f5;
+            color: #202923;
+        }
+
+        /* Header */
+
+        header {
+            background: #193f33;
+            color: white;
+            padding: 14px 18px;
+        }
+
+        header h2 {
+            margin: 0 0 5px;
+            font-size: 20px;
+        }
+
+        header p {
+            margin: 0;
+            font-size: 12px;
+            color: #e0eae4;
+        }
+
+        .header-right {
+            float: right;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        /* Main container */
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 14px;
+        }
+
+        /* Navigation */
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 14px;
+            border: 1px solid #dce3de;
+            border-radius: 12px;
+            background: white;
+            color: #193f33;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            background: #193f33;
+            color: white;
+            border-color: #193f33;
+        }
+
+        /* Cards */
+
+        .card {
+            background: white;
+            border: 1px solid #e0e5e1;
+            border-radius: 17px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            font-size: 15px;
+            margin: 0 0 16px;
+        }
+
+        /* Form */
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            min-width: 0;
+        }
+
+        label {
+            font-size: 12px;
+            color: #52645d;
+        }
+
+        input,
+        select {
+            width: 100%;
+            min-width: 0;
+            padding: 11px;
+            border: 1px solid #ccd5cf;
+            border-radius: 10px;
+            font-size: 14px;
+            background: white;
+            color: #202923;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #193f33;
+        }
+
+        input[readonly] {
+            background: #f1f6f3;
+        }
+
+        /* Items */
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .section-header h3 {
+            margin: 0;
+        }
+
+        .item-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr auto;
+            gap: 10px;
+            align-items: end;
+            padding: 12px;
+            margin-bottom: 10px;
+            background: #f1f6f3;
+            border: 1px solid #dce6df;
+            border-radius: 12px;
+        }
+
+        .item-field {
+            min-width: 0;
+        }
+
+        .item-field label {
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .item-total {
+            font-weight: bold;
+            color: #193f33;
+        }
+
+        /* Buttons */
+
+        button {
+            font-family: inherit;
+        }
+
+        .btn {
+            padding: 11px 14px;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .add-btn {
+            background: #edf4ef;
+            color: #193f33;
+            border: 1px solid #d5e1d9;
+        }
+
+        .remove-btn {
+            background: #fdecec;
+            color: #b42318;
+            border: 1px solid #f3caca;
+        }
+
+        .primary-btn {
+            background: #193f33;
+            color: white;
+        }
+
+        .secondary-btn {
+            background: #edf3ef;
+            color: #193f33;
+            border: 1px solid #d5e1d9;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Bill summary */
+
+        .bill-summary {
+            background: #f1f6f3;
+            padding: 14px;
+            border-radius: 12px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .summary-row strong {
+            text-align: right;
+        }
+
+        .summary-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .summary-divider {
+            border: none;
+            border-top: 1px dashed #cbd6ce;
+            margin: 14px 0;
+        }
+
+        .total-row {
+            font-weight: bold;
+            font-size: 16px;
+            color: #193f33;
+        }
+
+        .total-row strong {
+            font-size: 22px;
+        }
+
+        /* Payment */
+
+        .payment-section {
+            margin-top: 14px;
+        }
+
+        .payment-section label {
+            display: block;
+            margin-bottom: 7px;
+        }
+
+        /* Action buttons */
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        /* Recent bills */
+
+        .bill-card {
+            border: 1px solid #dce5df;
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+
+        .bill-card h4 {
+            margin: 0 0 8px;
+            color: #193f33;
+        }
+
+        .bill-card p {
+            margin: 5px 0;
+            font-size: 13px;
+        }
+
+        .bill-items {
+            margin-top: 10px;
+            padding: 10px;
+            background: #f1f6f3;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .bill-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .bill-actions button {
+            flex: 1;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #718078;
+            padding: 20px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 650px) {
+
+            .container {
+                padding: 10px;
+            }
+
+            .item-row {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .item-name-field {
+                grid-column: 1 / -1;
+            }
+
+            .item-total-field {
+                grid-column: 1;
+            }
+
+            .remove-btn {
+                grid-column: 2;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                grid-template-columns: 1fr;
+            }
+
+            .total-row strong {
+                font-size: 20px;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header>
+
+        <div class="header-right">
+            BILLING APP
+        </div>
+
+        <h2>MARHABA ROYAL</h2>
+
+        <p>Restaurant · Cash counter billing</p>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- Navigation -->
+
+        <div class="tabs">
+
+            <button
+                class="tab-btn active"
+                id="newBillTab"
+                onclick="showNewBill()">
+
+                + New bill
+
+            </button>
+
+            <button
+                class="tab-btn"
+                id="recentBillsTab"
+                onclick="showRecentBills()">
+
+                Recent bills (<span id="billCount">0</span>)
+
+            </button>
+
+        </div>
+
+
+        <!-- New Bill Section -->
+
+        <section id="newBillSection">
+
+            <!-- Customer Details -->
+
+            <div class="card">
+
+                <h3>New customer bill</h3>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="chairNumber">
+                            Chair number
+                        </label>
+
+                        <input
+                            type="text"
+                            id="chairNumber"
+                            placeholder="e.g. 3">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="orderNumber">
+                            Order number
+                        </label>
+
+                        <input
+                            type="text"
+                            id="orderNumber"
+                            readonly>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Items -->
+
+            <div class="card">
+
+                <div class="section-header">
+
+                    <h3>Items</h3>
+
+                    <button
+                        type="button"
+                        class="btn add-btn"
+                        onclick="addItem()">
+
+                        + Add item
+
+                    </button>
+
+                </div>
+
+                <div id="itemsContainer"></div>
+
+            </div>
+
+
+            <!-- Bill Discount -->
+
+            <div class="card">
+
+                <h3>Bill discount</h3>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="discountType">
+                            Discount type
+                        </label>
+
+                        <select id="discountType">
+
+                            <option value="percentage">
+                                Percentage (%)
+                            </option>
+
+                            <option value="fixed">
+                                Fixed amount (₹)
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="discountValue">
+                            Discount value
+                        </label>
+
+                        <input
+                            type="number"
+                            id="discountValue"
+                            value="0"
+                            min="0"
+                            step="0.01">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Bill Summary -->
+
+            <div class="card">
+
+                <h3>Bill summary</h3>
+
+                <div class="bill-summary">
+
+                    <div class="summary-row">
+
+                        <span>Subtotal</span>
+
+                        <strong id="subtotal">
+                            ₹0.00
+                        </strong>
+
+                    </div>
+
+                    <div class="summary-row">
+
+                        <span>Item discounts</span>
+
+                        <strong id="itemDiscounts">
+                            − ₹0.00
+                        </strong>
+
+                    </div>
+
+                    <div class="summary-row">
+
+                        <span>Bill discount</span>
+
+                        <strong id="billDiscount">
+                            − ₹0.00
+                        </strong>
+
+                    </div>
+
+                    <hr class="summary-divider">
+
+                    <div class="summary-row total-row">
+
+                        <span>Amount to collect</span>
+
+                        <strong id="grandTotal">
+                            ₹0.00
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Payment Method -->
+
+                <div class="payment-section">
+
+                    <label for="paymentMethod">
+                        Payment method (when paid)
+                    </label>
+
+                    <select id="paymentMethod">
+
+                        <option value="Cash">
+                            Cash
+                        </option>
+
+                        <option value="UPI">
+                            UPI
+                        </option>
+
+                        <option value="Card">
+                            Card
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Action Buttons -->
+
+                <div class="action-buttons">
+
+                    <button
+                        type="button"
+                        class="btn primary-btn"
+                        onclick="saveBill()">
+
+                        Save bill as unpaid
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn secondary-btn"
+                        onclick="clearForm()">
+
+                        Clear form
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Recent Bills Section -->
+
+        <section id="recentBillsSection" class="hidden">
+
+            <div class="card">
+
+                <h3>Recent bills</h3>
+
+                <div id="recentBillsContainer"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script>
+
+        // =====================================
+        // GLOBAL VARIABLES
+        // =====================================
+
+        const itemsContainer =
+            document.getElementById("itemsContainer");
+
+        const discountType =
+            document.getElementById("discountType");
+
+        const discountValue =
+            document.getElementById("discountValue");
+
+        let itemCounter = 0;
+
+        let orderCounter =
+            Number(localStorage.getItem("marhabaOrderCounter")) || 1;
+
+        let bills =
+            JSON.parse(localStorage.getItem("marhabaBills")) || [];
+
+
+        // =====================================
+        // CURRENCY FORMAT
+        // =====================================
+
+        function formatCurrency(amount) {
+
+            return "₹" + Number(amount).toFixed(2);
+
+        }
+
+
+        // =====================================
+        // ORDER NUMBER
+        // =====================================
+
+        function generateOrderNumber() {
+
+            return "ORD-" + String(orderCounter).padStart(4, "0");
+
+        }
+
+
+        function updateOrderNumber() {
+
+            document.getElementById("orderNumber").value =
+                generateOrderNumber();
+
+        }
+
+
+        // =====================================
+        // ADD ITEM
+        // =====================================
+
+        function addItem() {
+
+            itemCounter++;
+
+            const itemRow = document.createElement("div");
+
+            itemRow.className = "item-row";
+
+            itemRow.dataset.itemId = itemCounter;
+
+            itemRow.innerHTML = `
+
+                <div class="item-field item-name-field">
+
+                    <label>Item name</label>
+
+                    <input
+                        type="text"
+                        class="item-name"
+                        placeholder="e.g. Chicken Biryani">
+
+                </div>
+
+
+                <div class="item-field">
+
+                    <label>Price (₹)</label>
+
+                    <input
+                        type="number"
+                        class="item-price"
+                        placeholder="0.00"
+                        min="0"
+                        step="0.01">
+
+                </div>
+
+
+                <div class="item-field">
+
+                    <label>Quantity</label>
+
+                    <input
+                        type="number"
+                        class="item-quantity"
+                        value="1"
+                        min="1"
+                        step="1">
+
+                </div>
+
+
+                <div class="item-field item-total-field">
+
+                    <label>Total</label>
+
+                    <input
+                        type="text"
+                        class="item-total"
+                        value="₹0.00"
+                        readonly>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="btn remove-btn"
+                    onclick="removeItem(this)">
+
+                    Remove
+
+                </button>
+
+            `;
+
+            itemsContainer.appendChild(itemRow);
+
+            calculateBill();
+
+        }
+
+
+        // =====================================
+        // REMOVE ITEM
+        // =====================================
+
+        function removeItem(button) {
+
+            const itemRow = button.closest(".item-row");
+
+            itemRow.remove();
+
+            calculateBill();
+
+        }
+
+
+        // =====================================
+        // GET ITEM DATA
+        // =====================================
+
+        function getItems() {
+
+            const itemRows =
+                document.querySelectorAll(".item-row");
+
+            const items = [];
+
+            itemRows.forEach(row => {
+
+                const name =
+                    row.querySelector(".item-name").value.trim();
+
+                const price =
+                    Number(row.querySelector(".item-price").value) || 0;
+
+                const quantity =
+                    Number(row.querySelector(".item-quantity").value) || 0;
+
+                const total = price * quantity;
+
+                items.push({
+
+                    name: name,
+
+                    price: price,
+
+                    quantity: quantity,
+
+                    total: total
+
+                });
+
+            });
+
+            return items;
+
+        }
+
+
+        // =====================================
+        // CALCULATE BILL
+        // =====================================
+
+        function calculateBill() {
+
+            const items = getItems();
+
+            let subtotal = 0;
+
+            items.forEach((item, index) => {
+
+                subtotal += item.total;
+
+                const rows =
+                    document.querySelectorAll(".item-row");
+
+                rows[index]
+                    .querySelector(".item-total")
+                    .value = formatCurrency(item.total);
+
+            });
+
+
+            let discount =
+                Number(discountValue.value) || 0;
+
+            discount = Math.max(0, discount);
+
+
+            let billDiscount = 0;
+
+
+            if (discountType.value === "percentage") {
+
+                discount = Math.min(discount, 100);
+
+                billDiscount =
+                    subtotal * discount / 100;
+
+            } else {
+
+                billDiscount =
+                    Math.min(discount, subtotal);
+
+            }
+
+
+            const grandTotal =
+                Math.max(0, subtotal - billDiscount);
+
+
+            // Update summary
+
+            document.getElementById("subtotal").textContent =
+                formatCurrency(subtotal);
+
+            document.getElementById("itemDiscounts").textContent =
+                "− " + formatCurrency(0);
+
+            document.getElementById("billDiscount").textContent =
+                "− " + formatCurrency(billDiscount);
+
+            document.getElementById("grandTotal").textContent =
+                formatCurrency(grandTotal);
+
+
+            return {
+
+                items: items,
+
+                subtotal: subtotal,
+
+                itemDiscounts: 0,
+
+                billDiscount: billDiscount,
+
+                grandTotal: grandTotal
+
+            };
+
+        }
+
+
+        // =====================================
+        // AUTO CALCULATION
+        // =====================================
+
+        itemsContainer.addEventListener("input", function(event) {
+
+            if (
+
+                event.target.classList.contains("item-price") ||
+
+                event.target.classList.contains("item-quantity")
+
+            ) {
+
+                calculateBill();
+
+            }
+
+        });
+
+
+        itemsContainer.addEventListener("change", function(event) {
+
+            if (
+
+                event.target.classList.contains("item-price") ||
+
+                event.target.classList.contains("item-quantity")
+
+            ) {
+
+                calculateBill();
+
+            }
+
+        });
+
+
+        discountType.addEventListener("change", calculateBill);
+
+        discountValue.addEventListener("input", calculateBill);
+
+
+        // =====================================
+        // CLEAR FORM
+        // =====================================
+
+        function clearForm() {
+
+            const confirmation = confirm(
+                "Are you sure you want to clear this bill?"
+            );
+
+            if (!confirmation) {
+                return;
+            }
+
+            document.getElementById("chairNumber").value = "";
+
+            document.getElementById("discountValue").value = 0;
+
+            document.getElementById("discountType").value =
+                "percentage";
+
+            document.getElementById("paymentMethod").value =
+                "Cash";
+
+            itemsContainer.innerHTML = "";
+
+            addItem();
+
+            calculateBill();
+
+        }
+
+
+        // =====================================
+        // SAVE BILL
+        // =====================================
+
+        function saveBill() {
+
+            const chairNumber =
+                document.getElementById("chairNumber").value.trim();
+
+            const paymentMethod =
+                document.getElementById("paymentMethod").value;
+
+
+            const items = getItems();
+
+
+            // Validate chair number
+
+            if (!chairNumber) {
+
+                alert("Please enter the chair number.");
+
+                document.getElementById("chairNumber").focus();
+
+                return;
+
+            }
+
+
+            // Validate items
+
+            if (items.length === 0) {
+
+                alert("Please add at least one item.");
+
+                return;
+
+            }
+
+
+            for (const item of items) {
+
+                if (!item.name) {
+
+                    alert("Please enter the name of every item.");
+
+                    return;
+
+                }
+
+                if (item.price <= 0) {
+
+                    alert("Please enter a valid price for every item.");
+
+                    return;
+
+                }
+
+                if (
+                    !Number.isInteger(item.quantity) ||
+                    item.quantity < 1
+                ) {
+
+                    alert("Please enter a valid quantity for every item.");
+
+                    return;
+
+                }
+
+            }
+
+
+            const billData = calculateBill();
+
+
+            // Generate bill
+
+            const bill = {
+
+                id: Date.now(),
+
+                orderNumber: generateOrderNumber(),
+
+                chairNumber: chairNumber,
+
+                items: billData.items,
+
+                subtotal: billData.subtotal,
+
+                itemDiscounts: billData.itemDiscounts,
+
+                discountType: discountType.value,
+
+                discountValue:
+                    Number(discountValue.value) || 0,
+
+                billDiscount: billData.billDiscount,
+
+                grandTotal: billData.grandTotal,
+
+                paymentMethod: paymentMethod,
+
+                paymentStatus: "Unpaid",
+
+                createdAt: new Date().toLocaleString()
+
+            };
+
+
+            // Save bill
+
+            bills.unshift(bill);
+
+
+            // Keep the latest 100 bills
+
+            bills = bills.slice(0, 100);
+
+
+            localStorage.setItem(
+                "marhabaBills",
+                JSON.stringify(bills)
+            );
+
+
+            // Update order number
+
+            orderCounter++;
+
+            localStorage.setItem(
+                "marhabaOrderCounter",
+                orderCounter
+            );
+
+
+            updateOrderNumber();
+
+            updateBillCount();
+
+            renderRecentBills();
+
+
+            alert(
+                "Bill saved successfully!\n\n" +
+                "Order: " + bill.orderNumber + "\n" +
+                "Amount: " + formatCurrency(bill.grandTotal)
+            );
+
+
+            clearFormWithoutConfirmation();
+
+        }
+
+
+        // =====================================
+        // CLEAR FORM AFTER SAVING
+        // =====================================
+
+        function clearFormWithoutConfirmation() {
+
+            document.getElementById("chairNumber").value = "";
+
+            document.getElementById("discountValue").value = 0;
+
+            document.getElementById("discountType").value =
+                "percentage";
+
+            document.getElementById("paymentMethod").value =
+                "Cash";
+
+            itemsContainer.innerHTML = "";
+
+            addItem();
+
+            calculateBill();
+
+        }
+
+
+        // =====================================
+        // UPDATE BILL COUNT
+        // =====================================
+
+        function updateBillCount() {
+
+            document.getElementById("billCount").textContent =
+                bills.length;
+
+        }
+
+
+        // =====================================
+        // RECENT BILLS
+        // =====================================
+
+        function renderRecentBills() {
+
+            const container =
+                document.getElementById("recentBillsContainer");
+
+            container.innerHTML = "";
+
+
+            if (bills.length === 0) {
+
+                container.innerHTML = `
+
+                    <div class="empty-message">
+
+                        No bills available yet.
+
+                    </div>
+
+                `;
+
+                return;
+
+            }
+
+
+            bills.forEach(bill => {
+
+                const billCard =
+                    document.createElement("div");
+
+                billCard.className = "bill-card";
+
+
+                let itemsHTML = "";
+
+                bill.items.forEach(item => {
+
+                    itemsHTML += `
+
+                        <p>
+
+                            ${escapeHTML(item.name)}
+
+                            × ${item.quantity}
+
+                            — ${formatCurrency(item.total)}
+
+                        </p>
+
+                    `;
+
+                });
+
+
+                billCard.innerHTML = `
+
+                    <h4>${escapeHTML(bill.orderNumber)}</h4>
+
+                    <p>
+                        <strong>Chair:</strong>
+                        ${escapeHTML(bill.chairNumber)}
+                    </p>
+
+                    <p>
+                        <strong>Date:</strong>
+                        ${escapeHTML(bill.createdAt)}
+                    </p>
+
+                    <p>
+                        <strong>Payment:</strong>
+                        ${escapeHTML(bill.paymentMethod)}
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        ${escapeHTML(bill.paymentStatus)}
+                    </p>
+
+                    <p>
+                        <strong>Amount:</strong>
+                        ${formatCurrency(bill.grandTotal)}
+                    </p>
+
+                    <div class="bill-items">
+
+                        <strong>Items</strong>
+
+                        ${itemsHTML}
+
+                    </div>
+
+                    <div class="bill-actions">
+
+                        <button
+                            class="btn secondary-btn"
+                            onclick="markBillPaid(${bill.id})">
+
+                            Mark as paid
+
+                        </button>
+
+                        <button
+                            class="btn remove-btn"
+                            onclick="deleteBill(${bill.id})">
+
+                            Delete bill
+
+                        </button>
+
+                    </div>
+
+                `;
+
+
+                container.appendChild(billCard);
+
+            });
+
+        }
+
+
+        // =====================================
+        // MARK BILL AS PAID
+        // =====================================
+
+        function markBillPaid(id) {
+
+            const bill = bills.find(
+                bill => bill.id === id
+            );
+
+            if (!bill) {
+                return;
+            }
+
+            if (bill.paymentStatus === "Paid") {
+
+                alert("This bill is already paid.");
+
+                return;
+
+            }
+
+
+            const confirmation = confirm(
+                "Mark this bill as paid?"
+            );
+
+            if (!confirmation) {
+                return;
+            }
+
+
+            bill.paymentStatus = "Paid";
+
+            bill.paidAt = new Date().toLocaleString();
+
+
+            localStorage.setItem(
+                "marhabaBills",
+                JSON.stringify(bills)
+            );
+
+
+            renderRecentBills();
+
+            alert("Bill marked as paid.");
+
+        }
+
+
+        // =====================================
+        // DELETE BILL
+        // =====================================
+
+        function deleteBill(id) {
+
+            const confirmation = confirm(
+                "Are you sure you want to delete this bill?"
+            );
+
+            if (!confirmation) {
+                return;
+            }
+
+
+            bills = bills.filter(
+                bill => bill.id !== id
+            );
+
+
+            localStorage.setItem(
+                "marhabaBills",
+                JSON.stringify(bills)
+            );
+
+
+            updateBillCount();
+
+            renderRecentBills();
+
+        }
+
+
+        // =====================================
+        // ESCAPE HTML
+        // =====================================
+
+        function escapeHTML(value) {
+
+            return String(value).replace(/[&<>"']/g, function(character) {
+
+                const characters = {
+
+                    "&": "&amp;",
+
+                    "<": "&lt;",
+
+                    ">": "&gt;",
+
+                    '"': "&quot;",
+
+                    "'": "&#39;"
+
+                };
+
+                return characters[character];
+
+            });
+
+        }
+
+
+        // =====================================
+        // NAVIGATION
+        // =====================================
+
+        function showNewBill() {
+
+            document.getElementById("newBillSection")
+                .classList.remove("hidden");
+
+            document.getElementById("recentBillsSection")
+                .classList.add("hidden");
+
+
+            document.getElementById("newBillTab")
+                .classList.add("active");
+
+            document.getElementById("recentBillsTab")
+                .classList.remove("active");
+
+        }
+
+
+        function showRecentBills() {
+
+            document.getElementById("newBillSection")
+                .classList.add("hidden");
+
+            document.getElementById("recentBillsSection")
+                .classList.remove("hidden");
+
+
+            document.getElementById("newBillTab")
+                .classList.remove("active");
+
+            document.getElementById("recentBillsTab")
+                .classList.add("active");
+
+
+            renderRecentBills();
+
+        }
+
+
+        // =====================================
+        // INITIALIZATION
+        // =====================================
+
+        updateOrderNumber();
+
+        updateBillCount();
+
+        renderRecentBills();
+
+        addItem();
+
+        calculateBill();
+
+    </script>
+
+</body>
+
+</html>
